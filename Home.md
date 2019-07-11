@@ -34,5 +34,24 @@ Here **Secret** data types are the ones whose values are kept secret from each p
 Every constant in EzPC should carry a suffix to disambiguate its representation.
 * 32-bit signed constants don't require a suffix. For e.g. `101`.
 * 32-bit unsigned constants should be suffixed with `u`. For e.g. `101u`.
-* 64-bit signed constants should be suffixed with 'L'. For e.g. `101L`.
+* 64-bit signed constants should be suffixed with `L`. For e.g. `101L`.
 * 64-bit unsigned constants should be suffixed with `uL`. For e.g. `101uL`.
+## Variable and Function Naming
+Functions and variables in EzPC **cannot** have `_` (an underscore) in their names.
+## Comments in EzPC
+EzPC supports multiline comments (OCaml style) by enclosing the code between `(*` and `*)`.
+## Functions in EzPC
+An EzPC program code, much like a C/C++ program, should have a main function in it. It can be defined as:
+``` 
+def void main()
+{
+(* body of main function *)
+}
+```
+Any other function, say `foo(x, y)`, where `x` is `uint32_al` and `y` is `uint32_al[2]` (size 2 array) and returns nothing, can be defined as:
+```
+def void foo(uint32_al x, uint32_al[2] y)
+{
+(* function body *)
+}
+```
