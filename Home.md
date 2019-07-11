@@ -65,9 +65,9 @@ foo(x, y);
 }
 ```
 ### Functions With Non-void Return Type
-Any function, say `foo(x, y)`, where `x` is `uint32_al` and `y` is `uint32_al[2]` (size 2 array) and returns `int32_al`, can be defined as:
+Any function, say `foo(x, y)`, where `x` is `uint32_al` and `y` is `uint32_al` and returns `int32_al`, can be defined as:
 ```
-def int32_al foo(uint32_al x, uint32_al[2] y)
+def int32_al foo(uint32_al x, uint32_al y)
 {
 (* function body *)
 (* Example of returning *)
@@ -82,4 +82,28 @@ return z;
 
 
 A function can be called in 2 forms: **expression form** and **statement form**. Based on the form, there are some EzPC specifics which are defined below.
-* Expression form: `int32_al z = foo(x, y)`
+* Expression form: `int32_al z = foo(x, y)` is an example of the expression form. When a function is called in the expression form, there is a constriant that _all of the params of the function should be **immutable by reference**_ (scroll down to get more information about call by value and call by reference in EzPC)
+. This means that if you want to send a parameter by reference to the function `foo`, then you should place a `const` identifier in front of the param in function definition and the function `foo` should not try to update the value of the param in the function body. For e.g.
+```
+def int32_al foo(uint32_al x, const uint32_al[2] y)
+{
+(* function body *)
+(* Example of returning *)
+(*
+int32_al z;
+...
+return z;
+*)
+}
+```
+In the code above, notice `const` identifier in from of paramemter `y`, this is important for the program to compile. Inside the `foo` function, variable `y` can **only be read-from** and cannot be written to once `const` identifier is used with it.
+Now if `main()` function has to call `foo` in the expression form, then the code looks like:
+```
+def void main()
+{
+uint32_al x = 9u; (* assigning a constant value for illustration only *)
+uint32_al[2] y;
+int32_al z = foo(x, y); 
+}
+```
+* Statement form: `foo(x, y)` is an example of the statement form. It can be used freely without any constraint.
