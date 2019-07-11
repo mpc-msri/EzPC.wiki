@@ -27,6 +27,13 @@ Here **Secret** data types are the ones whose values are kept secret from each p
 * **Arrays**: EzPC supports arrays of the above mentioned data types. To define an array of `uint32_al` with size = 2, for example, this is the syntax `uint32_al[2] arr;`
 
 To access `i`th element of an array `arr`, use `arr[i]`.
+
+**NOTE**: Arrays in EzPC can be declared by using a **Public** data type for size argument. For e.g.
+```
+uint32_pl s = 2u;
+uint32_al[s] arr;
+```
+
 ### Global Data
 * `int32`: represents public 32-bit signed integers.
 * `uint32`: represents public 32-bit unsigned integers.
