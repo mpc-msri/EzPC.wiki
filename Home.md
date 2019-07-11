@@ -147,6 +147,7 @@ foo(x, y);
 ```
 ### Call by Reference
 All the **arrays** in EzPC are passed around by reference. Any changes made to **arrays** by the callee will sustain after the call returns back to the caller.
+```
 def void foo(uint32_al[1] x, uint32_al y)
 {
 (* value of x[0] here is 9u and value of y is 8u *)
@@ -165,5 +166,6 @@ foo(x, y);
 }
 ```
 To make primitive datatypes passed by reference, you can **declare a singleton array** with the primitive variable in it. For e.g. see the above code. We used singleton array to pass `x` by reference.
+
 
 
