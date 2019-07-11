@@ -65,4 +65,21 @@ foo(x, y);
 }
 ```
 ### Functions With Non-void Return Type
-A function can be called in 
+Any function, say `foo(x, y)`, where `x` is `uint32_al` and `y` is `uint32_al[2]` (size 2 array) and returns `int32_al`, can be defined as:
+```
+def int32_al foo(uint32_al x, uint32_al[2] y)
+{
+(* function body *)
+(* Example of returning *)
+(*
+int32_al z;
+...
+return z;
+*)
+}
+```
+**NOTE**: A function in EzPC can only return **Primitive Data Types**.
+
+
+A function can be called in 2 forms: **expression form** and **statement form**. Based on the form, there are some EzPC specifics which are defined below.
+* Expression form: `int32_al z = foo(x, y)`
