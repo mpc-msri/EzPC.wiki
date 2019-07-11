@@ -24,7 +24,9 @@ Here **Secret** data types are the ones whose values are kept secret from each p
 ### Public Boolean Data Types
 * `bool_pl`: represents a public boolean single bit value.
 ### Non-primitive Data Types
-* Arrays: EzPC supports arrays of the above mentioned data types. To define an array of `uint32_al` with size = 2, for example, this is the syntax `uint32_al[2] arr;`
+* **Arrays**: EzPC supports arrays of the above mentioned data types. To define an array of `uint32_al` with size = 2, for example, this is the syntax `uint32_al[2] arr;`
+
+To access `i`th element of an array `arr`, use `arr[i]`.
 ### Global Data
 * `int32`: represents public 32-bit signed integers.
 * `uint32`: represents public 32-bit unsigned integers.
@@ -82,8 +84,8 @@ return z;
 
 
 A function can be called in 2 forms: **expression form** and **statement form**. Based on the form, there are some EzPC specifics which are defined below.
-* Expression form: `int32_al z = foo(x, y)` is an example of the expression form. When a function is called in the expression form, there is a constriant that _all of the params of the function should be **immutable by reference**_ (scroll down to get more information about call by value and call by reference in EzPC)
-. This means that if you want to send a parameter by reference to the function `foo`, then you should place a `const` identifier in front of the param in function definition and the function `foo` should not try to update the value of the param in the function body. For e.g.
+* **Expression form**: `int32_al z = foo(x, y)` is an example of the expression form. When a function is called in the expression form, there is a constriant that _all of the args to the function should be **immutable by reference**_ (scroll down to get more information about call by value and call by reference in EzPC)
+. This means that if you want to send an argument by reference to the function `foo`, then you should place a `const` identifier in front of the param in function definition and the function `foo` should not try to update the value of the arg variable in the function body. For e.g.
 ```
 def int32_al foo(uint32_al x, const uint32_al[2] y)
 {
@@ -96,7 +98,7 @@ return z;
 *)
 }
 ```
-In the code above, notice `const` identifier in from of paramemter `y`, this is important for the program to compile. Inside the `foo` function, variable `y` can **only be read-from** and cannot be written to once `const` identifier is used with it.
+In the code above, notice `const` identifier in from of argument `y`, this is important for the program to compile. Inside the `foo` function, variable `y` can **only be read-from** and cannot be written to once `const` identifier is used with it.
 Now if `main()` function has to call `foo` in the expression form, then the code looks like:
 ```
 def void main()
@@ -106,4 +108,21 @@ uint32_al[2] y;
 int32_al z = foo(x, y); 
 }
 ```
-* Statement form: `foo(x, y)` is an example of the statement form. It can be used freely without any constraint.
+* **Statement form**: `foo(x, y)` is an example of the statement form. It can be used freely without any constraint.
+
+## Input and Output in EzPC
+EzPC provides clean interface to take user input and give output to a select subset of the participating parties.
+### Input
+EzPC provides `input` function to take input from user.
+`input(ROLE, VAR, TYPE)`
+`input` function takes 3 arguments:
+* **ROLE**: it specifies the party from which input has to be taken. ROLE can be either `CLIENT` or `SERVER`. For e.g. `input(CLIENT, x, int32_al)` means that input to the variable `x` is taken from the party acting as a `CLIENT`. For the 2PC backend of EzPC, there are 2 parties, one being the `CLIENT` and the other being the `SERVER`. 
+* **VAR**: it specifies the name of the variable into which the input is taken. For e.g. `input(CLIENT, x, int32_al)` means that `CLIENT`s input is taken into the variable `x`.
+* **TYPE**:  it specifies the data type of the variable into which input is taken. For e.g. `input(CLIENT, x, int32_al)` means that `CLIENT`s input is taken into the variable `x` which is of type `int32_al`.
+### Output
+To output the clear (unencrypted) value of a variable to a subset of parties, EzPC provides `output` function.
+`output(ROLE, VAR)`
+`output` function takes 2 arguments:
+* **ROLE**: it specifies the subset of parties to which output will be shown in clear. It can be `CLIENT`, `SERVER` or `ALL`, where `ALL` means that both `CLIENT` and `SERVER` get the output.
+* **VAR**: it specifies the name of the variable that is to be outputted.
+
