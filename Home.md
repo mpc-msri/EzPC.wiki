@@ -180,11 +180,27 @@ Due to the above-mentioned rationale, EzPC does **not allow** **Secret** variabl
 ### Loops
 Loops in EzPC cannot have **Secret** variables in their conditions. For e.g.
 ```
-
+int32_pl N = 100;
+int32_al[N] arr;
+for i=[0:N]
+{
+arr[i] = i; 
+};
 ```
 ### Conditional Statements  
 `if` statements in EzPC cannot have **Secret** vars in its condition. For e.g.
-
+```
+int32_al a = 5;
+bool_pl b = true;
+if (b)
+{
+a = 20;
+}
+else
+{
+a = 30;
+};
+```
 ### Multiplexers
 You can reorganize your code in such a way that you can replace `if` statements that rely on **Secret** vars by multiplexer expressions.
 For e.g. an `if` condition like, where `x` is a **Secret** variable:
