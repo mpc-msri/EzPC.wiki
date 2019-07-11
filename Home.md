@@ -55,3 +55,14 @@ def void foo(uint32_al x, uint32_al[2] y)
 (* function body *)
 }
 ```
+If `main()` function has to call `foo`, then the code looks like:
+```
+def void main()
+{
+uint32_al x = 9u; (* assigning a constant value *)
+uint32_al[2] y;
+foo(x, y); 
+}
+```
+### Functions With Non-void Return Type
+A function can be called in 
