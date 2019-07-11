@@ -204,7 +204,7 @@ When programming in EzPC, you might face parse errors while compiling you EzPC c
 * Using `_` (underscore) in function or variable names.
 * Other common syntactic typos like missing `)` , `}` etc.
 ## Compiling EzPC Program to CPP
-
+Use ezpc.sh to compile programs with signed integers. For programs with only unsigned integers, ezpc executable works fine.
 ## Example Showing Interplay b/w Arithmetic and Boolean types
 ```
 def void main()
