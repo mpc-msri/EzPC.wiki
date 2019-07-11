@@ -125,4 +125,45 @@ To output the clear (unencrypted) value of a variable to a subset of parties, Ez
 `output` function takes 2 arguments:
 * **ROLE**: it specifies the subset of parties to which output will be shown in clear. It can be `CLIENT`, `SERVER` or `ALL`, where `ALL` means that both `CLIENT` and `SERVER` get the output.
 * **VAR**: it specifies the name of the variable that is to be outputted.
+## Call by Reference and Call by Value in EzPC
+### Call by Value
+In EzPC, **anything that is not an array** is passed around functions by value. This means that the changes made to **primitive** data types will **not sustain** when the call is returned back from the callee to the caller.
+```
+def void foo(uint32_al x, uint32_al y)
+{
+(* value of x here is 9u and value of y is 8u *)
+x = y;
+(* value of x now is 8u *)
+}
+
+def void main
+{
+uint32_al x = 9u;
+uint32_al y = 8u;
+foo(x, y);
+(* value of x here is 9u. It did NOT SUSTAIN the change made by foo *)
+(* this was call by value *)
+}
+```
+### Call by Reference
+All the **arrays** in EzPC are passed around by reference. Any changes made to **arrays** by the callee will sustain after the call returns back to the caller.
+def void foo(uint32_al[1] x, uint32_al y)
+{
+(* value of x[0] here is 9u and value of y is 8u *)
+x[0] = y;
+(* value of x[0] now is 8u *)
+}
+
+def void main
+{
+uint32_al[1] x;
+x[0] = 9u;
+uint32_al y = 8u;
+foo(x, y);
+(* value of x[0] here is 8u. The changes made by foo persisted *)
+(* this was call by reference *)
+}
+```
+To make primitive datatypes passed by reference, you can **declare a singleton array** with the primitive variable in it. For e.g. see the above code. We used singleton array to pass `x` by reference.
+
 
