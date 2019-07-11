@@ -191,7 +191,27 @@ can be replaced with this:
 ```
 y = (x > 0uL)?y+1uL:y;
 ```
+## Most Common Parse Errors
+When programming in EzPC, you might face parse errors while compiling you EzPC code. Some common parse errors are mentioned below. Be sure that you code doesn’t have them for the compilation to go through.
+* Missing `;` (semi-colon) at the end of the statement.
+* Using `_` (underscore) in function or variable names.
+* Other common syntactic typos like missing `)` , `}` etc.
+## Compiling EzPC Program to CPP
 
+## Example Showing Interplay b/w Arithmetic and Boolean types
+```
+def void main()
+{
+input(SERVER, a, bool_bl);
+input(CLIENT, b, bool_bl);
+input(SERVER, c, uint32_al);
+input(CLIENT, d, uint32_al);
+input(SERVER, e, uint32_bl);
+bool_bl f = ((c * d) > e);
+bool_bl g = ((a && b) || f);
+output(ALL, g);
+}
+```
 
 
 
