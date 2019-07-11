@@ -166,6 +166,13 @@ foo(x, y);
 }
 ```
 To make primitive datatypes passed by reference, you can **declare a singleton array** with the primitive variable in it. For e.g. see the above code. We used singleton array to pass `x` by reference.
+ ## Conditionals and Loops in EzPC
+It is a very common practice in cryptography that the execution time of the program shouldn’t depend on the values that have to be kept secret or are secret shared. It is easy to see that if the program execution time depends on a secret value, then information about this secret value’s magnitude or bits can be leaked by just minutely observing the runtime of the program. 
+
+Due to the above-mentioned rationale, EzPC does **not allow** **Secret** variables to be used in `if` statements and `for` loops.
+### Loops
+
+### Conditional Statements  
 
 
 
