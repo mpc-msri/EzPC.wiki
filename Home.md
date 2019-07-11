@@ -171,8 +171,27 @@ It is a very common practice in cryptography that the execution time of the prog
 
 Due to the above-mentioned rationale, EzPC does **not allow** **Secret** variables to be used in `if` statements and `for` loops.
 ### Loops
+Loops in EzPC cannot have **Secret** variables in their conditions. For e.g.
+```
 
+```
 ### Conditional Statements  
+`if` statements in EzPC cannot have **Secret** vars in its condition. For e.g.
+
+### Multiplexers
+You can reorganize your code in such a way that you can replace `if` statements that rely on **Secret** vars by multiplexer expressions.
+For e.g. an `if` condition like, where `x` is a **Secret** variable:
+```
+if(x > 0uL)
+{
+y = y + 1uL;
+}
+```
+can be replaced with this:
+```
+y = (x > 0uL)?y+1uL:y;
+```
+
 
 
 
