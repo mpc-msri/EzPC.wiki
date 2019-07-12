@@ -214,12 +214,13 @@ can be replaced with this:
 ```
 y = (x > 0uL)?y+1uL:y;
 ```
-## Most Common Parse Errors
+## Common Parse Errors
 When programming in EzPC, you might face parse errors. Some common parse errors are mentioned below.
 * Missing `;` (semi-colon) at the end of the statement.
 * Using `_` (underscore) in function or variable names.
 * Other common syntactic typos like missing `)` , `}` etc.
 * Using language specific keywords as variable names, like `output`, `input`.
+* Currently negation of a variable is not supported. For example, `uint32_al y = -x;` would result in parse error. So will `uint32_al y = -x+1u;`. But negation of constants is supported - which means `uint32_al y = -2u;` or `int64_al y = -10L+x;` will compile fine. To use negation of variables, use binary subtract operation in place of unary minus. For example, `uint32_al y = 0u-x;` or `uint32_al y = 1u-x;` or `uint32_al y = 0u-x+1u;` will work fine.
 ## Compiling EzPC Program to CPP
 Use `ezpc.sh` to compile programs with signed integers. For programs with only unsigned integers, ezpc executable works fine.
 ## Example Showing Interplay b/w Arithmetic and Boolean types
