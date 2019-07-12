@@ -215,10 +215,11 @@ can be replaced with this:
 y = (x > 0uL)?y+1uL:y;
 ```
 ## Most Common Parse Errors
-When programming in EzPC, you might face parse errors while compiling you EzPC code. Some common parse errors are mentioned below. Be sure that you code doesn’t have them for the compilation to go through.
+When programming in EzPC, you might face parse errors. Some common parse errors are mentioned below.
 * Missing `;` (semi-colon) at the end of the statement.
 * Using `_` (underscore) in function or variable names.
 * Other common syntactic typos like missing `)` , `}` etc.
+* Using language specific keywords as variable names, like `output`, `input`.
 ## Compiling EzPC Program to CPP
 Use `ezpc.sh` to compile programs with signed integers. For programs with only unsigned integers, ezpc executable works fine.
 ## Example Showing Interplay b/w Arithmetic and Boolean types
