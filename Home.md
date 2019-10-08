@@ -214,13 +214,27 @@ can be replaced with this:
 ```
 y = (x > 0uL)?y+1uL:y;
 ```
-## Common Parse Errors
+## Common Parse Errors and Fixes
 When programming in EzPC, you might face parse errors. Some common parse errors are mentioned below.
 * Missing `;` (semi-colon) at the end of the statement.
 * Using `_` (underscore) in function or variable names.
 * Other common syntactic typos like missing `)` , `}` etc.
 * Using language specific keywords as variable names, like `output`, `input`.
 * Currently negation of a variable is not supported. For example, `uint32_al y = -x;` would result in parse error. So will `uint32_al y = -x+1u;`. But negation of constants is supported - which means `uint32_al y = -2u;` or `int64_al y = -10L+x;` will compile fine. To use negation of variables, use binary subtract operation in place of unary minus. For example, `uint32_al y = 0u-x;` or `uint32_al y = 1u-x;` or `uint32_al y = 0u-x+1u;` will work fine.
+* If you get a **coersion error**, say when you do something like this
+```
+int64_bl a = 0L;
+int64_bl b = 1L;
+a = a + (a*b);
+```
+and you get an error like this `a +_<no label> <boolean ~> arithmetic> a *_arithmetic <boolean ~> arithmetic> b`
+. Then you can fix this error by doing this
+```
+int64_bl a = 0L;
+int64_bl b = 1L;
+a = a +_al (a *_al b);
+```
+By doing this, you tell the compiler explicitly to first cast both a and b from int64_bl to int64_al, perform the addition and multiplication in arithmetic form and then cast both of them back to int64_bl.
 ## Compiling EzPC Program to CPP
 Use `ezpc.sh` to compile programs with signed integers. For programs with only unsigned integers, ezpc executable works fine.
 ## Example Showing Interplay b/w Arithmetic and Boolean types
