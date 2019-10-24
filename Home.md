@@ -126,6 +126,10 @@ EzPC provides `input` function to take input from user.
 * **ROLE**: it specifies the party from which input has to be taken. ROLE can be either `CLIENT` or `SERVER`. For e.g. `input(CLIENT, x, int32_al)` means that input to the variable `x` is taken from the party acting as a `CLIENT`. For the 2PC backend of EzPC, there are 2 parties, one being the `CLIENT` and the other being the `SERVER`. 
 * **VAR**: it specifies the name of the variable into which the input is taken. For e.g. `input(CLIENT, x, int32_al)` means that `CLIENT`s input is taken into the variable `x`.
 * **TYPE**:  it specifies the data type of the variable into which input is taken. For e.g. `input(CLIENT, x, int32_al)` means that `CLIENT`s input is taken into the variable `x` which is of type `int32_al`.
+
+**NOTE**: If you have already declared a variable `x` and you try to use `input(CLIENT, x, int32_al)`, then you will get an error. You don't need to declare `x`. It will automatically be declared when you use `input(CLIENT, x, int32_al)`.
+
+**NOTE**: You can use `input(CLIENT, x, int32_al[21])` to directly read into an array `x` of size 21. 
 ### Output
 To output the clear (unencrypted) value of a variable to a subset of parties, EzPC provides `output` function.
 `output(ROLE, VAR)`
@@ -235,6 +239,8 @@ int64_bl b = 1L;
 a = a +_al (a *_al b);
 ```
 By doing this, you tell the compiler explicitly to first cast both a and b from int64_bl to int64_al, perform the addition and multiplication in arithmetic form and then cast both of them back to int64_bl.
+* If you plan on using 64-bit variables, then make sure to use `./ezpc.sh <yourprogram>.ezpc --bitlen 64`.
+* If you have already declared a variable or an array `x` and then you write something like this `input(CLIENT, x, int32_al)`, you will get an error. You should remove the line where `x` is declared because `input(CLIENT, x, int32_al)` will automatically declare `x`. 
 ## Compiling EzPC Program to CPP
 Use `ezpc.sh` to compile programs with signed integers. For programs with only unsigned integers, ezpc executable works fine.
 ## Example Showing Interplay b/w Arithmetic and Boolean types
