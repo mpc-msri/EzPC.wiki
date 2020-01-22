@@ -116,7 +116,14 @@ int32_al z = foo(x, y);
 }
 ```
 * **Statement form**: `foo(x, y)` is an example of the statement form. It can be used freely without any constraint.
-
+### Defining functions with arrays of variable lengths
+If you want to pass an array to your function, but the size of the array to be passed is not fixed, then you can do something like this:
+```
+def int32_al foo(int32_pl size, uint32_al[size] y)
+{
+(* function body *)
+}
+```
 ## Input and Output in EzPC
 EzPC provides clean interface to take user input and give output to a select subset of the participating parties.
 ### Input
