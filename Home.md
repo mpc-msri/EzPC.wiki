@@ -49,6 +49,21 @@ Every constant in EzPC should carry a suffix to disambiguate its representation.
 Functions and variables in EzPC **cannot** have `_` (an underscore) in their names.
 ## Comments in EzPC
 EzPC supports multiline comments (OCaml style) by enclosing the code between `(*` and `*)`.
+
+## Operators in EzPC
+|Arithmetic Operators|  | Bitwise Operators |         | Logical Operators |        |
+|  :-:	|    :-:        | :-:| :-:                    | :-:  | :-:                 |
+|   +	|  Add	        | >> | Arithmetic Right Shift | >    | Greater Than        |
+|   -	|  Subtract     | << | Left Shift             | <    | Lesser Than         |
+|   *	| Multiplication| &  | Bitwise AND            | ==   | Equal               |
+|   /	|   Division	| \| | Bitwise OR             | >=   | Greater Than Equal  |
+|   %	|   Modulo	| ^  | Bitwise XOR            | <=   | Lesser Than Equal   |
+|   ^^	|   Power	| ~  | Bitwise Negation       | !    | Logical negation    |
+|       |               |    |                        | &&   | Logical AND         |
+|       |               |    |                        | \|\| | Logical OR          |
+|       |               |    |                        | @    | Logical XOR         |
+|       |               |    |                        | >>>  | Logical Right Shift |
+
 ## Functions in EzPC
 An EzPC program code, much like a C/C++ program, should have a main function in it. It can be defined as:
 ``` 
