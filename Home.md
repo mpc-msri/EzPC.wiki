@@ -45,6 +45,16 @@ Every constant in EzPC should carry a suffix to disambiguate its representation.
 * 32-bit unsigned constants should be suffixed with `u`. For e.g. `101u`.
 * 64-bit signed constants should be suffixed with `L`. For e.g. `101L`.
 * 64-bit unsigned constants should be suffixed with `uL`. For e.g. `101uL`.
+
+EzPC is strongly typed so you cannot do the following:
+```
+int64_pl a = 3;
+```
+or
+```
+int64_pl big = 3L;
+int32_pl small = big;
+```
 ## Variable and Function Naming
 Functions and variables in EzPC **cannot** have `_` (an underscore) in their names.
 ## Comments in EzPC
