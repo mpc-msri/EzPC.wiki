@@ -199,10 +199,18 @@ foo(x, y);
 }
 ```
 To make primitive datatypes passed by reference, you can **declare a singleton array** with the primitive variable in it. For e.g. see the above code. We used singleton array to pass `x` by reference.
- ## Conditionals and Loops in EzPC
+ ## Conditionals, Loops and Arrays in EzPC
 It is a very common practice in cryptography that the execution time of the program shouldn’t depend on the values that have to be kept secret or are secret shared. It is easy to see that if the program execution time depends on a secret value, then information about this secret value’s magnitude or bits can be leaked by just minutely observing the runtime of the program. 
 
-Due to the above-mentioned rationale, EzPC does **not allow** **Secret** variables to be used in `if` statements and `for` loops.
+Due to the above-mentioned rationale, EzPC does **not allow** **Secret** variables to be used in `if` statements and `for` loops and does not allow indexing of arrays with **Secret** variables.
+### Arrays
+```
+  int64_al[100] arr;
+  (* Can't index arrays with secret values.*)
+  input(CLIENT, idx, int64_al);
+  int64_al out = arr[idx];      (* Illegal Instruction. Susceptible to side channel attacks *)
+```
+
 ### Loops
 Loops in EzPC cannot have **Secret** variables in their conditions. For e.g.
 ```
@@ -239,6 +247,13 @@ y = y + 1uL;
 can be replaced with this:
 ```
 y = (x > 0uL)?y+1uL:y;
+```
+However say we do this
+```
+input(CLIENT, a, int64_al);
+input(SERVER, b, int64_al);
+int64_pl c;
+c = (a > b) ? 100 : 90;    (* This will not compile as we are leaking private information (a>b) through the public value of c.
 ```
 ## Common Parse Errors and Fixes
 When programming in EzPC, you might face parse errors. Some common parse errors are mentioned below.
