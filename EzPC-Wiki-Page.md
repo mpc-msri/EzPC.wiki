@@ -1,4 +1,3 @@
-# EzPC Wiki Page
 EzPC provides a very C like programming interface. Here is a documentation on how to code in EzPC.
 
 ## Data Types
