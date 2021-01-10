@@ -175,3 +175,12 @@ Now on running the command the program successfully compiles and runs. The test 
 We see that the test passes now.
 
 In this tutorial we took a simple operation and showed how to add support for it in the compiler. More complex operations can be added too but are a bit more involved as mentioned above. Feel free to study the code of different operations like add in the above mentioned files to get a better idea of how to implement operations.
+
+The overall flow of the compiler is this:
+1. Athos/ProcessTFGraph.py processed tensorflow graph_def files and creates an in-memory Graph as per Graph.py.
+2. Athos/TFNodesAST.py then visits all the nodes in this graph and creates a Seedot AST and dumps it.
+3. SeeDot/Compiler.py takes this ast and runs optimisations like relumaxpoolopt, garbage collection, and then runs type inference on it.
+4. Seedot/IRBuilderCSF.py then visits this ast and generates low level IR.
+5. Seedot/Codegen/EzPC.py then iterates through this IR and dumps EzPC code.
+6. We link the generated ezpc code with the corresponding .ezpc libraries in Athos/TFEzPCLibrary.
+7. We run the ezpc compiler and generate target code which is then linked with Porthos/SCI or directly compiled if we are targeting the c++ backend for debugging.
